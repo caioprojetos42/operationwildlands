@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DEFAULT_SETTINGS, GameEngine } from './game/GameEngine';
 import { DeploymentConfig, GameSettings, HUDState, WeatherType } from './game/types';
 import { TitleScreen } from './components/TitleScreen';
+import { IntroVideoScreen } from './components/IntroVideoScreen';
 import { TacticalHUD } from './components/TacticalHUD';
 import { InventoryModal } from './components/InventoryModal';
 import { TacticalMapModal } from './components/TacticalMapModal';
@@ -14,6 +15,7 @@ export default function App() {
 
   const [hud, setHud] = useState<HUDState | null>(null);
   const [settings, setSettings] = useState<GameSettings>(DEFAULT_SETTINGS);
+  const [showIntroVideo, setShowIntroVideo] = useState(true);
 
   // Mount isolated WebGL canvas once so React state updates never tear down the 3D scene
   useEffect(() => {
@@ -134,6 +136,10 @@ export default function App() {
           onSetTime={handleSetTime}
           onTrackMission={handleTrackMission}
         />
+      )}
+
+      {showIntroVideo && (!hud || hud.phase === 'title') && (
+        <IntroVideoScreen onEnter={() => setShowIntroVideo(false)} />
       )}
 
       {hud && hud.phase === 'playing' && (
